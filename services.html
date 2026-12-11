@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>ہماری خدمات | انجمن اتحاد قبیلہ سادات</title>
+<meta name="description" content="انجمن اتحاد قبیلہ سادات — قانونی و پولیس معاونت، ہنگامی مالی امداد، علاقائی و فلاحی کام اور مدد درخواست فارم۔">
+<style>
+:root{
+  --green-dark:#0b3327; --green:#12503c;
+  --gold:#c9a24b; --gold-light:#e3c476; --cream:#f7f4ea; --ink:#22302b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Arabic',sans-serif;background:var(--cream);color:var(--ink);line-height:1.9}
+h1,h2,h3,.nastaliq{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,92%);margin:0 auto}
+.page-title{background:linear-gradient(rgba(11,51,39,.94),rgba(11,51,39,.9)),url('hero-bg.jpg') center/cover;color:#fff;text-align:center;padding:4rem 1rem 3.2rem}
+.page-title h1{font-size:clamp(1.6rem,4vw,2.4rem);color:#fff}
+.page-title .sub{color:var(--gold-light);font-size:.9rem;margin-top:.3rem}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:var(--green-dark);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff}
+.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold)}
+.brand .t1{font-family:'Noto Nastaliq Urdu',serif;font-size:1.05rem;line-height:1.7}
+.brand .t2{font-size:.66rem;color:var(--gold-light);letter-spacing:.5px}
+.hdr-right{display:flex;align-items:center;gap:1rem}
+nav ul{display:flex;gap:1.3rem;list-style:none}
+nav a{color:#e9efe9;font-size:.9rem;font-weight:500;transition:.2s;padding-bottom:4px;white-space:nowrap}
+nav a:hover{color:var(--gold-light)}
+nav a.active{color:var(--gold-light);border-bottom:2px solid var(--gold)}
+
+.burger{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+@media(max-width:900px){
+  nav{position:fixed;inset:63px 0 auto 0;background:var(--green-dark);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:1rem 6%}
+  .burger{display:block}
+}
+
+.btn{display:inline-block;padding:.75rem 1.9rem;border-radius:40px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:none;font-family:inherit}
+
+section{padding:4rem 0}
+.sec-head{text-align:center;margin-bottom:2.6rem}
+.sec-head .kicker{color:var(--green);font-weight:600;font-size:.85rem;letter-spacing:1px}
+.sec-head h2{font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--green-dark)}
+.sec-head .line{width:70px;height:3px;background:var(--gold);margin:.9rem auto 0;border-radius:2px}
+.alt{background:#fff}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media(max-width:900px){.services{grid-template-columns:1fr}}
+.svc{background:var(--cream);border-radius:16px;padding:2rem 1.6rem;border-top:5px solid var(--gold);transition:.25s;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.svc:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(18,80,60,.14)}
+.svc .ic{width:58px;height:58px;border-radius:14px;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.svc .ic svg{width:28px;height:28px;stroke:var(--gold-light)}
+.svc h3{font-size:1.2rem;color:var(--green-dark);margin-bottom:.5rem}
+.svc p{font-size:.93rem;color:#4b5a53}
+
+.help-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:2.2rem;align-items:start}
+@media(max-width:900px){.help-wrap{grid-template-columns:1fr}}
+.form-card{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 8px 30px rgba(0,0,0,.07)}
+.form-card label{display:block;font-weight:600;font-size:.9rem;margin:1rem 0 .3rem;color:var(--green-dark)}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:.7rem .9rem;border:1.5px solid #d8d2c0;border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--cream)}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:none;border-color:var(--green)}
+.form-card textarea{resize:vertical;min-height:110px}
+.form-actions{display:flex;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap}
+.btn-wa{background:#1faa59;color:#fff}
+.btn-wa:hover{background:#178f4a}
+.btn-mail{background:var(--green-dark);color:#fff}
+.btn-mail:hover{background:var(--green)}
+.help-note{font-size:.78rem;color:#8a948e;margin-top:.9rem}
+.help-box{background:linear-gradient(160deg,var(--green-dark),var(--green));color:#fff;border-radius:16px;padding:2rem}
+.help-box h3{color:var(--gold-light);margin-bottom:1.1rem}
+.help-box .row{display:flex;gap:.8rem;margin-bottom:1rem;align-items:flex-start;font-size:.93rem}
+.help-box .row svg{width:20px;height:20px;stroke:var(--gold-light);flex-shrink:0;margin-top:.3rem}
+.help-box a{color:var(--gold-light)}
+.emg{margin-top:1.3rem;background:rgba(201,162,75,.15);border:1px dashed var(--gold);border-radius:12px;padding:1rem;text-align:center}
+.emg .nastaliq{font-size:1.15rem;color:var(--gold-light)}
+
+footer{background:var(--green-dark);color:#cfe3d6;text-align:center;padding:2.6rem 1rem 2rem}
+footer img{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);margin-bottom:.8rem}
+footer .fname{font-family:'Noto Nastaliq Urdu',serif;color:#fff;font-size:1.1rem}
+footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
+.reveal{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="لوگو">
+      <span><span class="t1">انجمن اتحاد قبیلہ سادات</span><br><span class="t2">ANJUMAN -E- ITIHAD QABILA SADAAT (Regd.)</span></span>
+    </a>
+    <div class="hdr-right">
+      <nav id="menu"><ul><li><a href="index.html" onclick="m()">ہوم</a></li><li><a href="about.html" onclick="m()">ہمارے بارے میں</a></li><li><a href="services.html" class="active" onclick="m()">خدمات</a></li>
+<li><a href="rules.html">قواعد و ضوابط</a></li><li><a href="index.html#help" onclick="m()">مدد درخواست کریں</a></li><li><a href="services.html#contact" onclick="m()">رابطہ</a></li></ul></nav>
+      <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+<div class="page-title">
+  <h1>ہماری خدمات</h1>
+  <p class="sub">تین اہم شعبے — ہر رکن کے لیے سہارا</p>
+</div>
+
+<section>
+  <div class="container">
+    <div class="sec-head reveal"><p class="kicker">اہم شعبہ جات</p><h2>ہم کیا کرتے ہیں</h2><div class="line"></div></div>
+    <div class="services">
+      <div class="svc reveal">
+        <div class="ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>قانونی و پولیس معاونت</h3>
+        <p>قبیلے کے افراد کے قانونی اور پولیس انتظامیہ سے متعلق معاملات میں جرگہ، بزرگوں کی صلح جوئی اور متعلقہ افسران سے بات چیت کے ذریعے باوقار حل کی کوشش۔</p>
+      </div>
+      <div class="svc reveal">
+        <div class="ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+        <h3>ہنگامی مالی امداد</h3>
+        <p>حادثات، بیماری یا کسی بھی اچانک ضرورت میں باہمی تعاون کے ذریعے رکن کو فوری مالی سہارا دینا — تاکہ کوئی گھر بروقت سہارے کے محتاج نہ رہے۔</p>
+      </div>
+      <div class="svc reveal">
+        <div class="ic"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>علاقائی و فلاحی کام</h3>
+        <p>غریب و مستحق افراد کی مدد، بچوں کی تعلیم کے لیے فنڈنگ اور شادی بیاہ کے اخراجات میں سہارا — علاوہ علاقے کے عمومی فلاحی منصوبوں میں حصہ داری۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="sec-head reveal"><p class="kicker">طریقۂ کار</p><h2>مدد کیسے ملتی ہے؟</h2><div class="line"></div></div>
+    <div class="services" style="grid-template-columns:repeat(3,1fr)">
+      <div class="svc reveal"><h3 style="font-size:1.05rem">۱۔ درخواست دائر کریں</h3><p>نیچے دیا گیا فارم بھریں یا واٹس ایپ / ای میل پر رابطہ کریں۔</p></div>
+      <div class="svc reveal"><h3 style="font-size:1.05rem">۲۔ کمیٹی جائزہ لیتی ہے</h3><p>ہماری کمیٹی اور بزرگ معاملے کی تصدیق اور جائزہ کرتے ہیں۔</p></div>
+      <div class="svc reveal"><h3 style="font-size:1.05rem">۳۔ باوقار حل</h3><p>جرگہ، مالی امداد یا فلاحی مدد — ہر معاملے کے مطابق قدم اٹھایا جاتا ہے۔</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="help" class="alt">
+  <div class="container">
+    <div class="sec-head reveal"><p class="kicker">رابطہ و معاونت</p><h2>مدد درخواست فارم و ہیلپ لائن</h2><div class="line"></div></div>
+    <div class="help-wrap">
+      <div class="form-card reveal" id="contact">
+        <h3 style="color:var(--green-dark)">اپنا مسئلہ درج کرائیں</h3>
+        <p style="font-size:.85rem;color:#6b7a72">فارم بھریں — تفصیل خودکار طور پر واٹس ایپ یا ای میل میں تیار ہو کر چلی جائے گی۔</p>
+        <label for="fname">پورا نام</label>
+        <input id="fname" type="text" placeholder="اپنا پورا نام لکھیں">
+        <label for="fphone">رابطہ نمبر</label>
+        <input id="fphone" type="tel" placeholder="03xx-xxxxxxx">
+        <label for="ftype">مسئلے کی قسم</label>
+        <select id="ftype">
+          <option>قانونی / پولیس سے متعلق</option>
+          <option>ہنگامی مالی امداد (حادثہ / بیماری)</option>
+          <option>تعلیم / شادی بیاہ میں مدد</option>
+          <option>دیگر</option>
+        </select>
+        <label for="fmsg">تفصیل</label>
+        <textarea id="fmsg" placeholder="اپنے مسئلے کی مکمل تفصیل لکھیں..."></textarea>
+        <div class="form-actions">
+          <button class="btn btn-wa" onclick="sendWA()">واٹس ایپ پر بھیجیں</button>
+          <button class="btn btn-mail" onclick="sendMail()">ای میل پر بھیجیں</button>
+        </div>
+        <p class="help-note">نوٹ: واٹس ایپ نمبر ویب سائٹ کے کوڈ میں اپنا درج کر لیں۔</p>
+      </div>
+      <div class="help-box reveal">
+        <h3 class="nastaliq">ہنگامی ہیلپ لائن</h3>
+        <div class="row"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span><b>دفتر:</b> L-69، بلاک 4/اے، قائدِاعظم کالونی، گلشنِ اقبال، کراچی</span></div>
+        <div class="row"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>ای میل:</b> <a href="mailto:sameerkhan.sadaat@gmail.com">sameerkhan.sadaat@gmail.com</a></span></div>
+        <div class="row"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 2h3v3l-4 4-3-3 4-4zM2 22l1-5 9-9 3 3-9 9-5 2z" transform="scale(.95)"/></svg><span><b>فیس بک:</b> <a href="https://www.facebook.com" target="_blank" rel="noopener">انجمن اتحاد قبیلہ سادات</a><br><span style="font-size:.78rem;color:#9fc3b1">(اپنے پیج کا لنک ویب سائٹ میں شامل کر لیں)</span></span></div>
+        <div class="row"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>اوقات:</b> <span>ہفتے کے ساتوں دن — ہنگامی رابطے کے لیے ہر وقت دستیاب</span></span></div>
+        <div class="emg">
+          <p class="nastaliq">"اور تم میں سے جو بھلائی کے کام بھیجو گے، وہ اللہ کے پاس پائے جائیں گے"</p>
+          <p style="font-size:.8rem;color:#cfe3d6;margin-top:.3rem">— سورۃ البقرۃ: 110</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container reveal">
+    <img src="logo.png" alt="لوگو">
+    <p class="fname">انجمن اتحاد قبیلہ سادات</p>
+    <p style="font-size:.85rem;margin-top:.3rem">اتحاد • فلاح • باہمی تعاون</p>
+    <small>© 2026 انجمن اتحاد قبیلہ سادات (رجسٹرڈ) — تمام حقوق محفوظ ہیں</small>
+  </div>
+</footer>
+<script>
+/* ⚠️ یہاں اپنا واٹس ایپ نمبر درج کریں (کاؤنٹری کوڈ کے ساتھ، بغیر +) */
+const whatsapp = "923001234567";
+const email = "sameerkhan.sadaat@gmail.com";
+
+const FILL = {ur:"براہِ کرم نام، رابطہ نمبر اور تفصیل لازماً بھریں۔"};
+const LBL = {ur:{h:"مدد کی درخواست — انجمن اتحاد قبیلہ سادات",n:"نام:",p:"رابطہ:",t:"قسم:",m:"تفصیل:"}};
+
+function cur(){return document.documentElement.lang || 'ur';}
+
+function getMsg(){
+  const n=document.getElementById('fname').value.trim();
+  const p=document.getElementById('fphone').value.trim();
+  const t=document.getElementById('ftype').value;
+  const m=document.getElementById('fmsg').value.trim();
+  if(!n||!p||!m){alert(FILL[cur()]);return null;}
+  const b=LBL[cur()];
+  return b.h + "\n" + b.n + " " + n + "\n" + b.p + " " + p + "\n" + b.t + " " + t + "\n" + b.m + " " + m;
+}
+function sendWA(){const g=getMsg(); if(g) window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(g),"_blank");}
+function sendMail(){const g=getMsg(); if(g) location.href="mailto:"+email+"?subject="+encodeURIComponent(LBL[cur()].h)+"&body="+encodeURIComponent(g);}
+function m(){document.getElementById('menu').classList.remove('open');}
+</script>
+</body>
+</html>
