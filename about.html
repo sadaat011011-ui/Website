@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>ہمارے بارے میں | About Us | Anjuman -e- Itihad Qabila Sadaat</title>
-<meta name="description" content="History, mission, vision and leadership of Anjuman -e- Itihad Qabila Sadaat.">
+<title>ہمارے بارے میں | انجمن اتحاد قبیلہ سادات</title>
+<meta name="description" content="انجمن اتحاد قبیلہ سادات کی تاریخ، مشن، ویژن اور قیادت کا تعارف۔">
 <style>
 :root{
   --green-dark:#0b3327; --green:#12503c;
@@ -25,16 +25,11 @@ a{text-decoration:none;color:inherit}
 .page-title h1{font-size:clamp(1.6rem,4vw,2.4rem);color:#fff}
 .page-title .sub{color:var(--gold-light);font-size:.9rem;margin-top:.3rem}
 
-/* LTR (English) adjustments */
-html[dir="ltr"] body{font-family:'Segoe UI',Arial,sans-serif}
-html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] .nastaliq,
-html[dir="ltr"] .t1,html[dir="ltr"] .fname,html[dir="ltr"] .hero .tag{font-family:Georgia,'Times New Roman',serif;line-height:1.35}
-
 /* ---------- Header ---------- */
 header{position:sticky;top:0;z-index:50;background:var(--green-dark);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;color:#fff}
-.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold)}
+.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
 .brand .t1{font-family:'Noto Nastaliq Urdu',serif;font-size:1.05rem;line-height:1.7}
 .brand .t2{font-size:.66rem;color:var(--gold-light);letter-spacing:.5px}
 .hdr-right{display:flex;align-items:center;gap:1rem}
@@ -74,13 +69,13 @@ section{padding:4rem 0}
 @media(max-width:820px){.team{grid-template-columns:repeat(2,1fr)}}
 .member{background:#fff;border:1px solid #e5e0d2;border-radius:14px;padding:1.5rem 1rem;text-align:center;transition:.25s;box-shadow:0 3px 10px rgba(0,0,0,.04)}
 .member:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(18,80,60,.12)}
-.member .avatar{width:90px;height:90px;border-radius:50%;background:var(--green-dark);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .8rem;border:3px solid var(--gold)}
+.member img.avatar-img{width:95px;height:95px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;display:block;border:3px solid var(--gold);background:var(--green-dark)}
 .member h3{font-size:1.05rem;color:var(--green-dark)}
 .member .role{color:var(--gold);font-weight:600;font-size:.9rem}
 .member .who{font-size:.8rem;color:#7a857f;margin-top:.2rem}
 
 footer{background:var(--green-dark);color:#cfe3d6;text-align:center;padding:2.6rem 1rem 2rem}
-footer img{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);margin-bottom:.8rem}
+footer img{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);margin-bottom:.8rem;object-fit:cover}
 footer .fname{font-family:'Noto Nastaliq Urdu',serif;color:#fff;font-size:1.1rem}
 footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
 .reveal{opacity:1;transform:none}
@@ -90,12 +85,12 @@ footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
 <header>
   <div class="container nav">
     <a href="index.html" class="brand">
-      <img src="logo.png" alt="لوگو">
+      <img src="logo.jpg" alt="لوگو">
       <span><span class="t1">انجمن اتحاد قبیلہ سادات</span><br><span class="t2">ANJUMAN -E- ITIHAD QABILA SADAAT (Regd.)</span></span>
     </a>
     <div class="hdr-right">
       <nav id="menu"><ul><li><a href="index.html" onclick="m()">ہوم</a></li><li><a href="about.html" class="active" onclick="m()">ہمارے بارے میں</a></li><li><a href="services.html" onclick="m()">خدمات</a></li>
-<li><a href="rules.html">قواعد و ضوابط</a></li><li><a href="index.html#help" onclick="m()">مدد درخواست کریں</a></li><li><a href="services.html#contact" onclick="m()">رابطہ</a></li></ul></nav>
+<li><a href="rules.html" onclick="m()">قواعد و ضوابط</a></li><li><a href="index.html#help" onclick="m()">مدد درخواست کریں</a></li><li><a href="services.html#contact" onclick="m()">رابطہ</a></li></ul></nav>
       <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     </div>
   </div>
@@ -117,8 +112,8 @@ footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
       </div>
       <div class="mv reveal">
         <div class="card"><h3>ہمارا مشن</h3><p>قبیلے کے تمام افراد کو ایک پلیٹ فارم پر متحد کرنا اور ان کے قانونی، مالی اور سماجی مسائل کے مستقل اور باوقار حل کے لیے دن رات کوشش کرنا۔</p></div>
-        <div class="card"><h3>ہماری ویژن</h3><p>ایک مضبوط، منظم اور خود کفیل قبیلہ جہاں ہر رکن کا تحفظ، عزت اور فلاح یقینی ہو — اور جہاں کوئی بھی محتاج تنہا نہ رہے۔</p></div>
-        <div class="card"><h3>ہمارے اقدار</h3><p>اتفاق • بھائی چارہ • باہمی تعاون • قانونی و مالی تحفظ • بزرگوں کی عزت و شفقت</p></div>
+        <div class="card"><h3>ہمارا ویژن</h3><p>ایک مضبوط، منظم اور خود کفیل قبیلہ جہاں ہر رکن کا تحفظ، عزت اور فلاح یقینی ہو — اور جہاں کوئی بھی محتاج تنہا نہ رہے۔</p></div>
+        <div class="card"><h3>ہماری اقدار</h3><p>اتفاق • بھائی چارہ • باہمی تعاون • قانونی و مالی تحفظ • بزرگوں کی عزت و شفقت</p></div>
       </div>
     </div>
   </div>
@@ -128,10 +123,30 @@ footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
   <div class="container">
     <div class="sec-head reveal"><p class="kicker">قیادت</p><h2>کمیٹی ممبران و بزرگ</h2><div class="line"></div></div>
     <div class="team">
-      <div class="member reveal"><div class="avatar">👤</div><h3>—</h3><p class="role">سرپرستِ اعلیٰ</p><p class="who">نام و تصویر جلد شامل ہو گی</p></div>
-      <div class="member reveal"><div class="avatar">👤</div><h3>—</h3><p class="role">صدر</p><p class="who">نام و تصویر جلد شامل ہو گی</p></div>
-      <div class="member reveal"><div class="avatar">👤</div><h3>—</h3><p class="role">نائب صدر</p><p class="who">نام و تصویر جلد شامل ہو گی</p></div>
-      <div class="member reveal"><div class="avatar">👤</div><h3>—</h3><p class="role">سیکرٹری جنرل</p><p class="who">نام و تصویر جلد شامل ہو گی</p></div>
+      <div class="member reveal">
+        <img class="avatar-img" src="patron.jpg" alt="سرپرستِ اعلیٰ">
+        <h3>—</h3>
+        <p class="role">سرپرستِ اعلیٰ</p>
+        <p class="who">نام جلد شامل ہوگا</p>
+      </div>
+      <div class="member reveal">
+        <img class="avatar-img" src="sadar.jpg" alt="صدر">
+        <h3>—</h3>
+        <p class="role">صدر</p>
+        <p class="who">نام جلد شامل ہوگا</p>
+      </div>
+      <div class="member reveal">
+        <img class="avatar-img" src="naib-sadar.jpg" alt="نائب صدر">
+        <h3>—</h3>
+        <p class="role">نائب صدر</p>
+        <p class="who">نام جلد شامل ہوگا</p>
+      </div>
+      <div class="member reveal">
+        <img class="avatar-img" src="secretary.jpg" alt="جنرل سیکرٹری">
+        <h3>—</h3>
+        <p class="role">جنرل سیکرٹری</p>
+        <p class="who">نام جلد شامل ہوگا</p>
+      </div>
     </div>
   </div>
 </section>
@@ -145,10 +160,10 @@ footer small{display:block;margin-top:.9rem;color:#7fa491;font-size:.78rem}
 
 <footer>
   <div class="container reveal">
-    <img src="logo.png" alt="لوگو">
+    <img src="logo.jpg" alt="لوگو">
     <p class="fname">انجمن اتحاد قبیلہ سادات</p>
     <p style="font-size:.85rem;margin-top:.3rem">اتحاد • فلاح • باہمی تعاون</p>
-    <small>© 2026 Anjuman -e- Itihad Qabila Sadaat (Reg.) — تمام حقوق محفوظ ہیں</small>
+    <small>© 2026 انجمن اتحاد قبیلہ سادات (رجسٹرڈ) — تمام حقوق محفوظ ہیں</small>
   </div>
 </footer>
 <script>
