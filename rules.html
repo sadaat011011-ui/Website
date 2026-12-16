@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>قواعد و ضوابط | انجمن اتحاد قبیلہ سادات</title>
 <meta name="description" content="مجوزہ آئین و قواعد و ضوابط — انجمن اتحاد قبیلہ سادات (Anjuman-e-Ittihad Qabila-e-Sadaat)">
 <link rel="canonical" href="https://anjumansadaat.org/rules.html">
@@ -590,11 +591,14 @@ footer .small{font-size:.85rem;color:#7e9484;border-top:1px solid rgba(255,255,2
 </div>
 <p class="small">© 2026 انجمن اتحاد قبیلہ سادات (رجسٹرڈ) — تمام حقوق محفوظ ہیں</p>
 </footer>
-<div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<div class="lightbox" id="lb" onclick="closeLB()"><img id="lbImg" alt=""></div>
 <script>
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-function openLB(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');}
+var lbOpen=false;
+function openLB(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');lbOpen=true;history.pushState({lb:1},'');}
+function closeLB(fromPop){document.getElementById('lb').classList.remove('open');if(lbOpen){lbOpen=false;if(!fromPop&&history.state&&history.state.lb)history.back();}}
+window.addEventListener('popstate',function(){if(lbOpen)closeLB(true);});
 </script>
 </body>
 </html>
