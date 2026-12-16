@@ -146,10 +146,101 @@ footer .small{font-size:.85rem;color:#7e9484;border-top:1px solid rgba(255,255,2
 .lightbox{position:fixed;inset:0;background:rgba(4,20,14,.92);display:none;align-items:center;justify-content:center;z-index:80;padding:1.2rem}
 .lightbox.open{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;border:3px solid var(--gold)}
+/* Pyara enhancements sample */
+::selection{background:#b9973f;color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#f7f3ea}::-webkit-scrollbar-thumb{background:#0b3d2e;border-radius:6px;border:2px solid #f7f3ea}
+body{animation:pageIn .7s ease both}
+@keyframes pageIn{0%{opacity:0}100%{opacity:1}}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#b9973f,#d8c690);z-index:90}
+.hero{background:radial-gradient(ellipse 80% 60% at 50% 30%,#0e4a36 0%,#072a1f 70%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d8c690' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+.page-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d8c690' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+.title-rule{position:relative;width:120px;background:linear-gradient(90deg,transparent,#b9973f,transparent)}
+.title-rule:after{content:"◆";position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);color:#b9973f;font-size:.62rem;background:inherit;padding:0 .45rem;background-color:#f7f3ea}
+.gallery .title-rule:after,.help .title-rule:after{background-color:#fffdf8}
+.help .title-rule:after{background-color:#0b3d2e}
+.hero .rule{width:120px;background:linear-gradient(90deg,transparent,#b9973f,transparent);position:relative}
+.hero .rule:after{content:"◆";position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);color:#d8c690;font-size:.62rem;padding:0 .45rem}
+.pillar,.leader{position:relative;border-radius:4px}
+.pillar:before,.pillar:after{content:"";position:absolute;width:18px;height:18px;border-color:#b9973f;border-style:solid;opacity:.85;transition:.3s}
+.pillar:before{top:6px;inset-inline-start:6px;border-width:1px 0 0 1px}
+.pillar:after{bottom:6px;inset-inline-end:6px;border-width:0 1px 1px 0}
+.pillar:hover:before,.pillar:hover:after{width:26px;height:26px}
+.g-grid figure{padding:8px;background:#fffdf8;box-shadow:0 14px 34px rgba(11,61,46,.13)}
+.g-grid img{border:1px solid #d8c690}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .6s ease}
+.btn:hover:after{left:130%}
+#toTop{position:fixed;bottom:18px;inset-inline-end:18px;width:48px;height:48px;border-radius:50%;border:2px solid #b9973f;background:#0b3d2e;color:#d8c690;font-size:1.25rem;cursor:pointer;opacity:0;pointer-events:none;transition:.35s;z-index:70;box-shadow:0 12px 26px rgba(7,42,31,.35)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+footer{position:relative}
+footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d8c690' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Aur pyara */
+header{transition:box-shadow .35s ease}
+header.scrolled{box-shadow:0 10px 30px rgba(7,42,31,.16)}
+.logo-scene:before{content:"";position:absolute;inset:-22px;border:1px dashed rgba(216,198,144,.55);border-radius:50%;animation:heroOrbit 26s linear infinite;pointer-events:none}
+.logo-scene:after{content:"";position:absolute;top:-26px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d8c690;box-shadow:0 0 12px rgba(216,198,144,.95);animation:heroDot 26s linear infinite;transform-origin:4px 112px;pointer-events:none}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+@keyframes heroDot{to{transform:rotate(360deg)}}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle,#e9d9a8,rgba(233,217,168,0));pointer-events:none;animation:dustFloat linear infinite}
+@keyframes dustFloat{0%{transform:translateY(24px);opacity:0}18%{opacity:.85}82%{opacity:.7}100%{transform:translateY(-190px);opacity:0}}
+.hero .ayat{border:1px solid rgba(216,198,144,.4);padding:.9rem 1.4rem;max-width:720px;background:rgba(255,255,255,.04)}
+.pillar .num{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1px solid #b9973f;color:#0b3d2e;background:radial-gradient(circle at 32% 28%,#fffdf8,#f1e8d2);font-size:.92rem;box-shadow:0 8px 18px rgba(185,151,63,.25)}
+.pillar:hover .num{background:radial-gradient(circle at 32% 28%,#e9d9a8,#b9973f);color:#fff}
+h2.title{position:relative}
+.values{background:#0b3d2e;color:#fff;text-align:center;padding:3rem 1.2rem;position:relative;overflow:hidden}
+.values:before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d8c690' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+.values .words{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.7rem,6vw,2.9rem);line-height:2.2;position:relative}
+.values .words span{color:#d8c690}
+.values p{color:#b9cabd;position:relative}
+.help-card input:focus,.help-card select:focus,.help-card textarea:focus{outline:none;border-color:#b9973f;box-shadow:0 0 0 3px rgba(185,151,63,.25)}
+.g-grid figure{position:relative}
+.g-grid figcaption{transition:.35s}
+.g-grid figure:hover figcaption{background:#0b3d2e;color:#e9e2cf}
+.g-grid figure:hover figcaption b{color:#d8c690}
+
+/* Sab se pyara */
+.hero{background:linear-gradient(rgba(7,42,31,.88),rgba(7,42,31,.94)),url('gallery-2.jpg') center/cover}
+.hero .bismillah{font-size:1.2rem}
+.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.values .words{background:linear-gradient(100deg,#fff 20%,#e9d9a8 40%,#fff 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+.values .words span{color:#d8c690;-webkit-text-fill-color:#d8c690}
+@keyframes shimmer{to{background-position:-200% center}}
+.pillar{transform-style:preserve-3d;will-change:transform}
+.nav img{transition:transform .8s ease}
+.nav a:hover img{transform:rotate(360deg)}
+.wave{display:block;width:100%;height:54px;margin-bottom:-1px}
+.help{border-radius:36px 36px 0 0}
+.gallery{border-radius:36px}
+footer img{width:78px;height:78px;box-shadow:0 0 0 5px rgba(185,151,63,.25),0 16px 34px rgba(0,0,0,.4)}
+.lead{font-size:1.1rem}
+.g-grid img{height:270px}
+.reveal{transition-duration:1s}
+
+/* Aur bhi pyara */
+.hero{isolation:isolate}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.4s ease;z-index:-1;animation:kenburns 18s ease-in-out infinite alternate}
+.hero-bg.on{opacity:.34}
+@keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+.hero:before{z-index:1}
+.logo-scene{margin-top:.4rem}
+.arch{position:relative;width:238px;margin:0 auto;padding:34px 0 20px;border:1px solid rgba(216,198,144,.55);border-radius:130px 130px 18px 18px;background:rgba(255,255,255,.03)}
+.arch:before{content:"";position:absolute;inset:7px;border:1px solid rgba(216,198,144,.3);border-radius:124px 124px 14px 14px;pointer-events:none}
+.arch:after{content:"◆";position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:#d8c690;background:#0a3527;padding:0 .5rem;font-size:.8rem}
+.burst{position:fixed;pointer-events:none;color:#c9a227;z-index:95;animation:burstFly .9s ease-out forwards;text-shadow:0 0 8px rgba(201,162,39,.9)}
+@keyframes burstFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(120deg)}}
+.nav .cta{animation:ctaPulse 3.2s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(185,151,63,.45)}50%{box-shadow:0 0 0 7px rgba(185,151,63,0)}}
+.values .words{letter-spacing:.5px}
+h2.title:before,h2.title:after{content:"✦";color:#b9973f;font-size:.55em;vertical-align:middle;margin:0 .7rem;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-logo,.hero h1,.hero .en,.hero .tag,.hero .rule,.hero .ayat,.hero-btns,.reveal{opacity:1!important;transform:none!important}.ring circle{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header><div class="nav">
 <a href="index.html"><img src="logo.jpg" alt="لوگو"></a>
 <a class="brand" href="index.html">انجمن اتحاد قبیلہ سادات<small>ANJUMAN-E-ITIHAD QABILA SADAAT</small></a>
@@ -190,6 +281,40 @@ var lbOpen=false;
 function openLB(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');lbOpen=true;history.pushState({lb:1},'');}
 function closeLB(fromPop){document.getElementById('lb').classList.remove('open');if(lbOpen){lbOpen=false;if(!fromPop&&history.state&&history.state.lb)history.back();}}
 window.addEventListener('popstate',function(){if(lbOpen)closeLB(true);});
+</script>
+<button id="toTop" aria-label="Oopar jayein" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+(function(){
+window.addEventListener('scroll',function(){
+var d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight)*100;
+document.getElementById('progress').style.width=p+'%';
+document.getElementById('toTop').classList.toggle('show',d.scrollTop>600);
+document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);
+},{passive:true});
+document.querySelectorAll('.pillar').forEach(function(card){
+card.addEventListener('pointermove',function(ev){var r=card.getBoundingClientRect();
+var x=(ev.clientX-r.left)/r.width-0.5,y=(ev.clientY-r.top)/r.height-0.5;
+card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg) translateY(-5px)';});
+card.addEventListener('pointerleave',function(){card.style.transform='';});
+});
+document.addEventListener('pointerdown',function(ev){
+for(var i=0;i<7;i++){var s=document.createElement('span');s.className='burst';s.textContent='✦';
+s.style.left=ev.clientX+'px';s.style.top=ev.clientY+'px';s.style.fontSize=(9+Math.random()*10)+'px';
+var a=Math.random()*Math.PI*2,d=34+Math.random()*46;
+s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-16+'px');
+document.body.appendChild(s);setTimeout(function(el){el.remove();},950,s);}
+});
+var hero=document.querySelector('.hero,.page-hero');
+if(hero&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+for(var i=0;i<26;i++){var sp=document.createElement('span');sp.className='dust';
+var size=3+Math.random()*6;sp.style.width=size+'px';sp.style.height=size+'px';
+sp.style.left=(4+Math.random()*92)+'%';sp.style.bottom=(6+Math.random()*30)+'%';
+sp.style.animationDuration=(7+Math.random()*8)+'s';sp.style.animationDelay=(-Math.random()*10)+'s';
+hero.appendChild(sp);}
+}
+var bgs=document.querySelectorAll('.hero-bg'),cur=0;
+if(bgs.length>1)setInterval(function(){bgs[cur].classList.remove('on');cur=(cur+1)%bgs.length;bgs[cur].classList.add('on');},6000);
+})();
 </script>
 </body>
 </html>
