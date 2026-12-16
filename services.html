@@ -241,6 +241,33 @@ footer img{width:78px;height:78px;box-shadow:0 0 0 5px rgba(185,151,63,.25),0 16
 .values .words{letter-spacing:.5px}
 h2.title:before,h2.title:after{content:"✦";color:#b9973f;font-size:.55em;vertical-align:middle;margin:0 .7rem;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-logo,.hero h1,.hero .en,.hero .tag,.hero .rule,.hero .ayat,.hero-btns,.reveal{opacity:1!important;transform:none!important}.ring circle{stroke-dashoffset:0}}
+
+/* Bilingual + photo-fit + menu improvements */
+.lang-toggle{display:inline-flex;align-items:center;gap:0;border:1px solid var(--gold);border-radius:30px;overflow:hidden;background:var(--paper);flex:0 0 auto}
+.lang-toggle button{border:0;background:transparent;color:var(--green);font-family:inherit;font-weight:700;font-size:.82rem;line-height:1;padding:.42rem .75rem;cursor:pointer}
+.lang-toggle button.active{background:var(--green);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1100px){.nav nav{gap:.8rem}.nav nav a{font-size:.9rem}html[dir="ltr"] .nav .brand{max-width:230px}}
+@media(max-width:860px){.lang-toggle{margin-inline-start:.5rem}.lang-toggle button{padding:.38rem .6rem;font-size:.78rem}.nav{gap:.6rem}.nav .brand{font-size:.92rem}}
+@media(max-width:560px){.nav{padding:.5rem .7rem;gap:.45rem}.nav img{width:38px;height:38px}.nav .brand{font-size:.82rem;line-height:1.7}.nav .brand small{display:none}.lang-toggle button{padding:.32rem .5rem;font-size:.72rem}.burger{padding:.05rem .45rem}}
+img{max-width:100%}
+.nav img,.hero-logo img,.page-hero img,footer img{object-fit:cover;object-position:center}
+.leader img{object-fit:cover;object-position:center;aspect-ratio:1/1;background:#fff}
+.g-grid figure{display:flex;flex-direction:column}
+.g-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#0b3d2e}
+.g-grid figure:hover img{transform:none}
+.g-grid figcaption{flex:1}
+.hero-bg{background-position:center 28%}
+.lightbox img{object-fit:contain}
+html[dir="ltr"] body{font-family:'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75}
+html[dir="ltr"] .nav .brand,html[dir="ltr"] .hero h1,html[dir="ltr"] .hero .tag,html[dir="ltr"] .page-hero h1,html[dir="ltr"] h2.title,html[dir="ltr"] .pillar h3,html[dir="ltr"] .help-card h3,html[dir="ltr"] .contact-card h3,html[dir="ltr"] .leader h3,html[dir="ltr"] .prose h3,html[dir="ltr"] .doc .pre,html[dir="ltr"] .doc .chap-t,html[dir="ltr"] footer .fname,html[dir="ltr"] .values .words,html[dir="ltr"] .nastaliq{font-family:Georgia,'Times New Roman',serif;line-height:1.45}
+html[dir="ltr"] .nav .brand{font-size:1rem}
+html[dir="ltr"] .nav .brand small{text-align:left}
+html[dir="ltr"] .doc ul,html[dir="ltr"] .doc ol{margin:0 0 1rem 1.4rem}
+html[dir="ltr"] .prose,html[dir="ltr"] .doc,html[dir="ltr"] .help-card,html[dir="ltr"] .contact-card{text-align:left}
+html[dir="ltr"] #progress{right:auto;left:0}
+html[dir="ltr"] #fPhone{text-align:left!important}
+html[dir="ltr"] .values .words{letter-spacing:0}
 </style>
 </head>
 <body>
@@ -249,7 +276,7 @@ h2.title:before,h2.title:after{content:"✦";color:#b9973f;font-size:.55em;verti
 <a href="index.html"><img src="logo.jpg" alt="لوگو"></a>
 <a class="brand" href="index.html">انجمن اتحاد قبیلہ سادات<small>ANJUMAN-E-ITIHAD QABILA SADAAT</small></a>
 <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="مینیو">☰</button>
-<nav id="menu"><a href="index.html">ہوم</a><a href="about.html">ہمارے بارے میں</a><a href="services.html" class=active>خدمات</a><a href="rules.html">قواعد و ضوابط</a><a href="video.html">ویڈیوز</a><a href="index.html#help" class="cta">مدد کی درخواست</a></nav>
+<nav id="menu"><a href="index.html">ہوم</a><a href="about.html">ہمارے بارے میں</a><a href="services.html" class=active>خدمات</a><a href="rules.html">قواعد و ضوابط</a><a href="video.html">ویڈیوز</a><a href="index.html#help" class="cta">مدد کی درخواست</a></nav><div class="lang-toggle" role="group" aria-label="Language / زبان"><button type="button" data-lang="ur" class="active" aria-pressed="true">اردو</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
 </div></header>
 <section class="page-hero">
 <img src="logo.jpg" alt="لوگو">
@@ -327,11 +354,11 @@ function getMsg(){
       p=document.getElementById('fPhone').value.trim(),
       t=document.getElementById('fType').value,
       d=document.getElementById('fDetail').value.trim();
-  if(!n||!d){alert('براہ کرم نام اور تفصیل ضرور لکھیں');return '';}
-  return 'مدد کی درخواست\nنام: '+n+'\nرابطہ نمبر: '+p+'\nمسئلے کی قسم: '+t+'\nتفصیل: '+d;
+  if(!n||!d){alert(window.__siteLang==='en'?'Please enter your name and details':'براہ کرم نام اور تفصیل ضرور لکھیں');return '';}
+  return window.__siteLang==='en'?('Help Request\nName: '+n+'\nContact Number: '+p+'\nType of Problem: '+t+'\nDetails: '+d):('مدد کی درخواست\nنام: '+n+'\nرابطہ نمبر: '+p+'\nمسئلے کی قسم: '+t+'\nتفصیل: '+d);
 }
 function sendWA(){var g=getMsg();if(g)window.open('https://wa.me/'+whatsapp+'?text='+encodeURIComponent(g),'_blank');}
-function sendMail(){var g=getMsg();if(g)location.href='mailto:'+helpEmail+'?subject='+encodeURIComponent('مدد کی درخواست')+'&body='+encodeURIComponent(g);}
+function sendMail(){var g=getMsg();if(g)location.href='mailto:'+helpEmail+'?subject='+encodeURIComponent(window.__siteLang==='en'?'Help Request':'مدد کی درخواست')+'&body='+encodeURIComponent(g);}
 </script>
 <footer>
 <img src="logo.jpg" alt="لوگو">
@@ -383,6 +410,62 @@ hero.appendChild(sp);}
 }
 var bgs=document.querySelectorAll('.hero-bg'),cur=0;
 if(bgs.length>1)setInterval(function(){bgs[cur].classList.remove('on');cur=(cur+1)%bgs.length;bgs[cur].classList.add('on');},6000);
+})();
+</script>
+
+<script>
+(function(){
+var DICT={"انجمن اتحاد قبیلہ سادات": "Anjuman-e-Itihad Qabila Sadaat", "ہوم": "Home", "ہمارے بارے میں": "About Us", "خدمات": "Services", "قواعد و ضوابط": "Rules & Regulations", "ویڈیوز": "Videos", "مدد کی درخواست": "Request Help", "اتحاد • فلاح • باہمی تعاون": "Unity • Welfare • Mutual Cooperation", "فیس بک پیج": "Facebook Page", "© 2026 انجمن اتحاد قبیلہ سادات (رجسٹرڈ) — تمام حقوق محفوظ ہیں": "© 2026 Anjuman-e-Itihad Qabila Sadaat (Registered) — All rights reserved", "لوگو": "Logo", "مینیو": "Menu", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": "In the name of Allah, the Most Gracious, the Most Merciful", "مدد درخواست فارم و ہیلپ لائن": "Help Request Form & Helpline", "اپنا مسئلہ درج کرائیں — فارم بھریں، تفصیل خودکار طور پر واٹس ایپ یا ای میل میں تیار ہو کر چلی جائے گی۔": "Tell us your problem — fill in the form and the details will be prepared automatically and sent via WhatsApp or email.", "اپنا مسئلہ درج کرائیں": "Submit Your Problem", "پورا نام": "Full Name", "رابطہ نمبر": "Contact Number", "مسئلے کی قسم": "Type of Problem", "قانونی / پولیس سے متعلق": "Legal / Police Related", "ہنگامی مالی امداد (حادثہ / بیماری)": "Emergency Financial Aid (Accident / Illness)", "تعلیم / شادی بیاہ میں مدد": "Help with Education / Marriage", "دیگر": "Other", "تفصیل": "Details", "واٹس ایپ پر بھیجیں": "Send via WhatsApp", "ای میل پر بھیجیں": "Send via Email", "ہنگامی ہیلپ لائن": "Emergency Helpline", "دفتر:": "Office:", "L-69، بلاک 4/اے، قائدِاعظم کالونی، گلشنِ اقبال، کراچی": "L-69, Block 4/A, Quaid-e-Azam Colony, Gulshan-e-Iqbal, Karachi", "ای میل:": "Email:", "فیس بک:": "Facebook:", "اوقات:": "Hours:", "ہفتے کے ساتوں دن — ہنگامی رابطے کے لیے ہر وقت دستیاب": "Seven days a week — available at all times for emergency contact", "\"اور تم میں سے جو بھلائی کے کام بھیجو گے، وہ اللہ کے پاس پائے جائیں گے\" — سورۃ البقرۃ: 110": "\"And whatever good you send forth for yourselves, you will find it with Allah\" — Surah Al-Baqarah: 110", "پورا نام لکھیں": "Write your full name", "اپنا مسئلہ مختصر لکھیں": "Briefly describe your problem", "قانونی و پولیس معاونت": "Legal & Police Support", "ہنگامی مالی امداد": "Emergency Financial Aid", "علاقائی و فلاحی کام": "Regional & Welfare Work", "ہماری خدمات | انجمن اتحاد قبیلہ سادات (Anjuman Sadaat)": "Our Services | Anjuman-e-Itihad Qabila Sadaat (Anjuman Sadaat)", "ہماری خدمات": "Our Services", "تین اہم شعبے — ہر رکن کے لیے سہارا": "Three Key Areas — Support for Every Member", "ہم کیا کرتے ہیں": "What We Do", "قبیلے کے افراد کے قانونی اور پولیس انتظامیہ سے متعلق معاملات میں جرگہ، بزرگوں کی صلح جوئی اور متعلقہ افسران سے بات چیت کے ذریعے باوقار حل کی کوشش۔": "In matters concerning tribe members and legal and police administration, we strive for a dignified resolution through jirga, mediation by elders, and dialogue with the relevant officers.", "حادثات، بیماری یا کسی بھی اچانک ضرورت میں باہمی تعاون کے ذریعے رکن کو فوری مالی سہارا دینا — تاکہ کوئی گھر بروقت سہارے کے محتاج نہ رہے۔": "Providing immediate financial support to a member through mutual cooperation in accidents, illness or any sudden need — so that no household is left without timely support.", "غریب و مستحق افراد کی مدد، بچوں کی تعلیم کے لیے فنڈنگ اور شادی بیاہ کے اخراجات میں سہارا — علاوہ علاقے کے عمومی فلاحی منصوبوں میں حصہ داری۔": "Helping poor and deserving people, funding children's education and supporting marriage expenses — along with contributing to general welfare projects in the area.", "مدد کیسے ملتی ہے؟": "How Do You Get Help?", "۱۔ درخواست دائر کریں": "1. Submit a Request", "نیچے دیا گیا فارم بھریں یا واٹس ایپ / ای میل پر رابطہ کریں۔": "Fill in the form below, or contact us via WhatsApp / email.", "۲۔ کمیٹی جائزہ لیتی ہے": "2. The Committee Reviews It", "ہماری کمیٹی اور بزرگ معاملے کی تصدیق اور جائزہ کرتے ہیں۔": "Our committee and elders verify and review the matter.", "۳۔ باوقار حل": "3. A Dignified Resolution", "جرگہ، مالی امداد یا فلاحی مدد — ہر معاملے کے مطابق قدم اٹھایا جاتا ہے۔": "Jirga, financial aid or welfare support — action is taken according to each case."};
+var nodes=[],attrs=[];
+function norm(s){return s.replace(/\s+/g,' ').trim();}
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+  var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE') return NodeFilter.FILTER_REJECT;
+  return norm(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+var n; while(n=walker.nextNode()){nodes.push({node:n,orig:n.nodeValue,key:norm(n.nodeValue)});}
+document.querySelectorAll('[placeholder],[alt],[aria-label],[title]').forEach(function(el){
+  ['placeholder','alt','aria-label','title'].forEach(function(a){
+    if(el.hasAttribute(a)&&norm(el.getAttribute(a)))attrs.push({el:el,attr:a,orig:el.getAttribute(a),key:norm(el.getAttribute(a))});
+  });
+});
+var origTitle=document.title;
+function applyLang(lang){
+  var en=(lang==='en');
+  window.__siteLang=en?'en':'ur';
+  document.documentElement.lang=en?'en':'ur';
+  document.documentElement.dir=en?'ltr':'rtl';
+  document.body.classList.toggle('lang-en',en);
+  nodes.forEach(function(it){
+    if(en&&DICT[it.key]){
+      var lead=it.orig.match(/^\s*/)[0],tail=it.orig.match(/\s*$/)[0];
+      it.node.nodeValue=lead+DICT[it.key]+tail;
+    }else{it.node.nodeValue=it.orig;}
+  });
+  attrs.forEach(function(it){
+    it.el.setAttribute(it.attr,(en&&DICT[it.key])?DICT[it.key]:it.orig);
+  });
+  document.title=(en&&DICT[norm(origTitle)])?DICT[norm(origTitle)]:origTitle;
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    var on=b.getAttribute('data-lang')===(en?'en':'ur');
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  try{localStorage.setItem('anjuman-lang',en?'en':'ur');}catch(e){}
+}
+document.querySelectorAll('.lang-toggle button').forEach(function(b){
+  b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});
+});
+var saved='ur'; try{saved=localStorage.getItem('anjuman-lang')||'ur';}catch(e){}
+applyLang(saved==='en'?'en':'ur');
+/* Mobile menu: close on outside tap, link click, Escape */
+var menu=document.getElementById('menu');
+function closeMenu(){if(menu)menu.classList.remove('open');}
+document.addEventListener('click',function(ev){
+  if(!menu||!menu.classList.contains('open'))return;
+  if(ev.target.closest&&ev.target.closest('#menu,.burger'))return;
+  closeMenu();
+});
+if(menu)menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeMenu();});
 })();
 </script>
 </body>
