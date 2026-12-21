@@ -269,6 +269,17 @@ html[dir="ltr"] #progress{right:auto;left:0}
 html[dir="ltr"] #fPhone{text-align:left!important}
 html[dir="ltr"] .values .words{letter-spacing:0}
 </style>
+<!-- OneSignal notifications -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "520b0e48-3250-4378-b981-40da3e60efbb",
+    notifyButton: { enable: false }
+  });
+});
+</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -431,6 +442,36 @@ document.addEventListener('click',function(ev){
 });
 if(menu)menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeMenu();});
+})();
+</script>
+<!-- Anjuman notification banner -->
+<div id="anjuman-notify" dir="rtl" lang="ur" style="display:none;position:fixed;right:12px;left:12px;bottom:12px;z-index:99999;max-width:520px;margin:auto;background:#073d2c;color:#fff;border:2px solid #c9a227;border-radius:18px;padding:18px;box-shadow:0 12px 35px rgba(0,0,0,.35);font-family:system-ui,sans-serif;text-align:center">
+  <div style="font-size:22px;font-weight:800;line-height:1.7">انجمن سادات کی نئی معلومات سب سے پہلے پائیں</div>
+  <div style="font-size:17px;line-height:1.8;margin:6px 0 14px">نئی ویڈیو یا خبر آئے تو آپ کو اطلاع مل جائے گی۔</div>
+  <button id="anjuman-notify-yes" style="background:#c9a227;color:#073d2c;border:0;border-radius:999px;padding:13px 34px;font-size:20px;font-weight:800;cursor:pointer">اطلاع آن کریں</button>
+  <button id="anjuman-notify-no" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:12px 22px;font-size:16px;margin-right:8px;cursor:pointer">بعد میں</button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('anjuman-notify');
+  try{
+    if(!('Notification' in window)||Notification.permission!=='default')return;
+    var until=+localStorage.getItem('anjumanNotifyLater')||0;
+    if(Date.now()<until)return;
+  }catch(e){}
+  setTimeout(function(){box.style.display='block';},2500);
+  document.getElementById('anjuman-notify-no').onclick=function(){
+    box.style.display='none';
+    try{localStorage.setItem('anjumanNotifyLater',Date.now()+7*24*60*60*1000);}catch(e){}
+  };
+  document.getElementById('anjuman-notify-yes').onclick=function(){
+    box.style.display='none';
+    window.OneSignalDeferred=window.OneSignalDeferred||[];
+    OneSignalDeferred.push(async function(OneSignal){
+      try{await OneSignal.Notifications.requestPermission();}
+      catch(e){try{await Notification.requestPermission();}catch(_){}}
+    });
+  };
 })();
 </script>
 </body>
