@@ -1,0 +1,17 @@
+name: Rename APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename APK file
+        run: |
+          git config user.name "sadaat011011-ui"
+          git config user.email "sadaat011011-ui@users.noreply.github.com"
+          git mv anjuman-sadaat-app-lock.apk anjuman-sadaat-app.apk
+          git commit -m "Rename anjuman-sadaat-app-lock.apk to anjuman-sadaat-app.apk"
+          git push
