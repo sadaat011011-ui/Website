@@ -141,8 +141,10 @@ h2.title{font-family:'Noto Nastaliq Urdu',serif;text-align:center;color:var(--gr
 .doc ul,.doc ol{margin:0 1.4rem 1rem 0}
 .doc li{margin-bottom:.45rem}
 .doc .sign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
-.video-wrap{max-width:420px;margin:auto}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:2rem;justify-content:center}
+.video-wrap{width:100%}
 .video-wrap iframe{width:100%;aspect-ratio:9/16;border:3px solid var(--gold);background:#000;display:block}
+.video-wrap figcaption{font-family:'Noto Nastaliq Urdu',serif;color:var(--green);line-height:2.1;margin-top:.7rem;font-size:.98rem}
 footer{background:var(--green-deep);color:#b9cabd;text-align:center;padding:3rem 1.2rem 2.2rem}
 footer img{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
 footer .fname{font-family:'Noto Nastaliq Urdu',serif;color:#fff;font-size:1.2rem;line-height:2.1;margin-top:.6rem}
@@ -302,8 +304,11 @@ OneSignalDeferred.push(async function(OneSignal) {
 <p class="kicker">VIDEOS</p>
 <h2 class="title">انجمنِ اتحاد قبیلہ سادات — ویڈیوز</h2>
 <div class="title-rule"></div>
-<div class="video-wrap">
-<iframe src="https://www.tiktok.com/player/v1/7722199316227493138?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="SOUTH WAZIRISTAN #mountainview #riverside" allowfullscreen loading="lazy"></iframe>
+<div class="video-grid">
+<figure class="video-wrap"><iframe src="https://www.tiktok.com/player/v1/7724394083837398290?embed_from=webapp_share&description=1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="جب قبیلے کے بڑے ایک جگہ بیٹھتے ہیں تو فیصلے بھی بڑے ہوتے ہیں — سہراب گوٹھ اجلاس" allowfullscreen loading="lazy"></iframe><figcaption>سہراب گوٹھ اجلاس — مشران کے درمیان عزت و اتحاد</figcaption></figure>
+<figure class="video-wrap"><iframe src="https://www.tiktok.com/player/v1/7722685452242767111?embed_from=webapp_share&description=1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="اتحاد میں ہی طاقت ہے — قبیلے کے بڑے اجلاس کی جھلکیاں" allowfullscreen loading="lazy"></iframe><figcaption>اتحاد میں ہی طاقت ہے — بڑے اجلاس کی جھلکیاں</figcaption></figure>
+<figure class="video-wrap"><iframe src="https://www.tiktok.com/player/v1/7722522152628423944?embed_from=webapp_share&description=1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="anjumansadaat.org — اتحاد، سادات، مشران، کراچی" allowfullscreen loading="lazy"></iframe><figcaption>اتحاد • سادات • مشران • کراچی</figcaption></figure>
+<figure class="video-wrap"><iframe src="https://www.tiktok.com/player/v1/7722199316227493138?embed_from=webapp_share&description=1" allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="SOUTH WAZIRISTAN #mountainview #riverside" allowfullscreen loading="lazy"></iframe><figcaption>جنوبی وزیرستان — پہاڑ اور دریا</figcaption></figure>
 </div>
 <p class="lead" style="margin-top:1.8rem">مزید ویڈیوز جلد یہاں شامل کی جائیں گی۔</p>
 </div>
